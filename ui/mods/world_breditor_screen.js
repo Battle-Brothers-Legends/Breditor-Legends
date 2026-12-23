@@ -762,6 +762,18 @@ WorldBreditorScreen.prototype.createDIV = function (_parentDiv)
         self.notifyBackendCloseButtonPressed();
     }, '', 1);
 
+    var biographyLayout = $('<div class="l-biography-button"/>');
+    this.mDialogContainer.findDialogFooterContainer().append(biographyLayout);
+    this.mBiographyButton = biographyLayout.createTextButton("Biography", function()
+	{
+        if(self.mSelectedEntry !== null)
+        {
+            self.editBiography();
+        }
+    }, '', 1);
+	this.mBiographyButton.bindTooltip({ contentType: 'ui-element', elementId: 'breditor-biography-tooltip' });
+	this.mBiographyPopup = null;
+
     this.mIsVisible = false;
 };
 
@@ -1158,6 +1170,43 @@ WorldBreditorScreen.prototype.giveYF = function ()
         {           
 			self.FullyUpdateTheBloodyEntry();
         }); 
+};
+
+WorldBreditorScreen.prototype.editBiography = function ()
+{
+	var self = this;
+	var broId = this.mData.ID;
+	var broName = this.mData.Name;
+
+	this.notifyBackendOnGetBiography({ BroId: broId }, function(_text)
+	{
+		if (self.mBiographyPopup !== null)
+		{
+			return;
+		}
+
+		self.mBiographyPopup = self.mContainer.createPopupDialog('Biography', broName, null, 'breditor-biography-popup');
+
+		var content = $('<div class="breditor-biography-container"/>');
+		var area = $('<textarea class="breditor-biography-input text-font-normal font-color-description"/>');
+		area.val(_text);
+		content.append(area);
+		self.mBiographyPopup.addPopupDialogContent(content);
+
+		self.mBiographyPopup.addPopupDialogOkButton(function (_dialog)
+		{
+			self.notifyBackendOnSetBiography({ BroId: broId, Text: area.val() });
+			self.mBiographyPopup = null;
+			_dialog.destroyPopupDialog();
+		});
+		self.mBiographyPopup.addPopupDialogCancelButton(function (_dialog)
+		{
+			self.mBiographyPopup = null;
+			_dialog.destroyPopupDialog();
+		});
+
+		area.focus();
+	});
 };
 
 WorldBreditorScreen.prototype.FirstNIButton = function (_moveforward)
@@ -2501,6 +2550,22 @@ WorldBreditorScreen.prototype.notifyBackendOnGiveOP = function (_result, _callba
     if(this.mSQHandle !== null)
     {
         SQ.call(this.mSQHandle, 'OnGiveOP', _result, _callback);
+    }
+};
+
+WorldBreditorScreen.prototype.notifyBackendOnGetBiography = function (_result, _callback)
+{
+    if(this.mSQHandle !== null)
+    {
+        SQ.call(this.mSQHandle, 'OnGetBiography', _result, _callback);
+    }
+};
+
+WorldBreditorScreen.prototype.notifyBackendOnSetBiography = function (_result)
+{
+    if(this.mSQHandle !== null)
+    {
+        SQ.call(this.mSQHandle, 'OnSetBiography', _result);
     }
 };
 

@@ -684,3 +684,51 @@
 
     line-height: 3.0rem;
 }
+
+.world-breditor-screen > .l-breditor-dialog-container .footer .l-biography-button
+{
+    top: 0;
+    right: 2.0rem;
+    bottom: 0;
+    width: 17.5rem;
+    height: 4.3rem;
+    position: absolute;
+    margin: auto;
+
+    line-height: 3.0rem;
+}
+
+.world-breditor-screen .ui-control.popup-dialog.breditor-biography-popup
+{
+    width: 60.0rem;
+    height: 36.0rem;
+
+    background-image: url("coui://gfx/ui/skin/popup_background_600x300.png");
+    background-size: 60.0rem 36.0rem;
+    background-repeat: no-repeat;
+}
+
+.world-breditor-screen .breditor-biography-container
+{
+    width: 100%;
+    height: 22.0rem;
+    padding: 0 2.0rem;
+    position: relative;
+    float: left;
+}
+
+.world-breditor-screen .breditor-biography-input
+{
+    width: 100%;
+    height: 21.0rem;
+    padding: 0.6rem;
+
+    background-color: rgba(0, 0, 0, 0.4);
+    border: 1px solid rgba(130, 130, 130, 0.6);
+    resize: none;
+    outline: none;
+
+    -moz-user-select: -moz-text;
+    -webkit-user-select: text;
+    user-select: text;
+}

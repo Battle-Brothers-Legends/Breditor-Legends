@@ -504,6 +504,31 @@ this.world_breditor_screen <- {
 		return result;
 	}
 	
+	function OnGetBiography( _result )
+	{
+		foreach( b in this.World.getPlayerRoster().getAll() )
+		{
+			if (b.getID() == _result.BroId)
+			{
+				return b.getBackground().m.RawDescription;
+			}
+		};
+		return "";
+	}
+
+	function OnSetBiography( _result )
+	{
+		foreach( b in this.World.getPlayerRoster().getAll() )
+		{
+			if (b.getID() == _result.BroId)
+			{
+				b.getBackground().m.RawDescription = _result.Text;
+				b.getBackground().buildDescription(true);
+				break;
+			}
+		};
+	}
+
 	function OnGiveYF( _result )
 	{
 		local result = 0;

@@ -1,7 +1,7 @@
 ::Breditor <- {
 	ID = "mod_breditor_legends",
 	Name = "Breditor (Legends)",
-	Version = "20.0.1"
+	Version = "20.0.10"
 };
 
 ::Breditor.HooksMod <- ::Hooks.register(::Breditor.ID, ::Breditor.Version, ::Breditor.Name);
@@ -117,6 +117,21 @@
 			  type = "description",
 			  text = "Click to drink Oblivion Potion."
 			}, 
+		  ];
+		}
+		else if(elementId == "breditor-biography-tooltip")
+		{
+		  return [
+			{
+			  id = 1,
+			  type = "title",
+			  text = "Biography"
+			},
+			{
+			  id = 2,
+			  type = "description",
+			  text = "Click to edit the background description of the selected character. %name%, %fullname% and %title% are replaced with the character's own."
+			},
 		  ];
 		}
 		else if(elementId == "breditor-yf-tooltip")
